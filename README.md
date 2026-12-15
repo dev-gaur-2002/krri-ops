@@ -15,10 +15,12 @@ cp .env.example .env    # then fill in the credentials
 | --- | --- |
 | `scripts/cloudinary_upload_model_images.py` | Uploads `models/<slug>.<ext>` to Cloudinary as public id `models/<slug>`. Re-runnable. |
 | `scripts/mongo_fix_share_links.py` | One-off, before deploying one-link-per-user shares: merges duplicate in-app share links (sums visitors/signups, repoints users) and backfills `campaign: user_share`. Dry run unless `--apply`. |
+| `scripts/mongo_number_problems.py` | Gives a `number` to problems inserted without one (previews read "Challenge #undefined"), continuing after the highest in use. Run 2026-12-15: numbered 24–29. Dry run unless `--apply`. |
 | `scripts/mongo_create_campaign_link.py` | Creates a marketing share link (`share_links` row with `campaign`) for a page given by `--url` (pasted from the browser) or `--path` (default: landing page), and prints the URL to post, e.g. for Reddit. Visitors (people, once per browser) and signups are counted on that row. |
 
 ```
 .venv/bin/python scripts/cloudinary_upload_model_images.py
 .venv/bin/python scripts/mongo_create_campaign_link.py reddit-launch-dec [--url https://<site>/problems | --path /problems]
 .venv/bin/python scripts/mongo_fix_share_links.py [--apply]
+.venv/bin/python scripts/mongo_number_problems.py [--apply]
 ```
